@@ -24,9 +24,9 @@ jobs:
           TEST_RABBIT_URL: amqp://127.0.0.1:${{ job.services.rabbitmq.ports[5672] }}
         shell: bash
         run: |
-          coverage run --source=yapw --append -m pytest -W error -W ignore::ResourceWarning
+          coverage run --source=yapw --append -m pytest -W error -W ignore::ResourceWarning -W "ignore:BlockingConnection is deprecated:DeprecationWarning"
           pip install orjson
-          coverage run --source=yapw --append -m pytest -W error -W ignore::ResourceWarning
+          coverage run --source=yapw --append -m pytest -W error -W ignore::ResourceWarning -W "ignore:BlockingConnection is deprecated:DeprecationWarning"
           pip uninstall -y orjson
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
